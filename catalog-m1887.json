@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "version": "20261028-guns-r2",
+  "weapon": "M1887",
+  "skins": [
+    {
+      "id": "m1887_boxer",
+      "name": "M1887 - Hy Vọng",
+      "label": "LUMUT",
+      "preview": "Lumut.webp"
+    },
+    {
+      "id": "m1887_digitaluniverse03",
+      "name": "M1887 - Vũ Trụ Hủy Diệt",
+      "label": "2JT",
+      "preview": "2Jt.webp"
+    },
+    {
+      "id": "m1887_dtac2020",
+      "name": "M1887 - Tương Lai",
+      "label": "PARROT",
+      "preview": "Parrot.webp"
+    },
+    {
+      "id": "m1887_gangsterrap",
+      "name": "M1887 - Thế Giới Ngầm",
+      "label": "REAPPER",
+      "preview": "Reapper.webp"
+    },
+    {
+      "id": "m1887_winterfest2020",
+      "name": "M1887 - Băng Giá",
+      "label": "WINTER",
+      "preview": "Winter.webp"
+    },
+    {
+      "id": "m1887_megapunch",
+      "name": "M1887 - Thánh Phồng",
+      "label": "OPM",
+      "preview": "OPM.webp"
+    },
+    {
+      "id": "m1887_mambas",
+      "name": "M1887 - Phong Xà",
+      "label": "MAMBA",
+      "preview": "Mamba.webp"
+    }
+  ],
+  "available": {
+    "m1887_boxer": [
+      "m1887_digitaluniverse03",
+      "m1887_dtac2020",
+      "m1887_gangsterrap",
+      "m1887_mambas",
+      "m1887_megapunch",
+      "m1887_winterfest2020"
+    ],
+    "m1887_digitaluniverse03": [
+      "m1887_boxer",
+      "m1887_dtac2020",
+      "m1887_gangsterrap",
+      "m1887_mambas",
+      "m1887_megapunch",
+      "m1887_winterfest2020"
+    ],
+    "m1887_dtac2020": [
+      "m1887_boxer",
+      "m1887_digitaluniverse03",
+      "m1887_gangsterrap",
+      "m1887_mambas",
+      "m1887_megapunch",
+      "m1887_winterfest2020"
+    ],
+    "m1887_gangsterrap": [
+      "m1887_boxer",
+      "m1887_digitaluniverse03",
+      "m1887_dtac2020",
+      "m1887_mambas",
+      "m1887_megapunch",
+      "m1887_winterfest2020"
+    ],
+    "m1887_winterfest2020": [
+      "m1887_boxer",
+      "m1887_digitaluniverse03",
+      "m1887_dtac2020",
+      "m1887_gangsterrap",
+      "m1887_mambas",
+      "m1887_megapunch"
+    ],
+    "m1887_megapunch": [
+      "m1887_boxer",
+      "m1887_digitaluniverse03",
+      "m1887_dtac2020",
+      "m1887_gangsterrap",
+      "m1887_mambas",
+      "m1887_winterfest2020"
+    ],
+    "m1887_mambas": [
+      "m1887_boxer",
+      "m1887_digitaluniverse03",
+      "m1887_dtac2020",
+      "m1887_gangsterrap",
+      "m1887_megapunch",
+      "m1887_winterfest2020"
+    ]
+  }
+}

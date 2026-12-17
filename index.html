@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060507">
+<title>JAYN GMG - M1887 | INDOEX 10 STYLE</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111622;--panel2:#171e2c;--text:#f4f7ff;--muted:#9aa6bb;--line:rgba(255,255,255,.1);--accent:#9b6cff;--accent2:#5b38c8;--glow:rgba(143,95,255,.34);--ink:#fff;--shadow:rgba(0,0,0,.42)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 46%),linear-gradient(150deg,var(--bg),#090b12 60%,var(--bg));}
+body[data-theme="sea"]{--bg:#06121b;--panel:#0d202d;--panel2:#102b3c;--accent:#23d2f5;--accent2:#0787b6;--glow:rgba(17,185,226,.26);--ink:#03121a}
+body[data-theme="purple"]{--bg:#0b0914;--panel:#171326;--panel2:#211a36;--accent:#b18aff;--accent2:#6941c7;--glow:rgba(145,91,255,.34);--ink:#fff}
+body[data-theme="black"]{--bg:#030405;--panel:#101215;--panel2:#1a1d22;--accent:#e5e9f0;--accent2:#7e8794;--glow:rgba(205,215,230,.20);--ink:#080a0e}
+body[data-theme="white"]{color-scheme:light;--bg:#eef1f6;--panel:#fff;--panel2:#e4e9f1;--text:#111827;--muted:#687386;--line:rgba(18,28,44,.13);--accent:#313e59;--accent2:#8290a8;--glow:rgba(100,120,155,.22);--ink:#fff;--shadow:rgba(40,50,70,.16);background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 48%),linear-gradient(150deg,#f4f6fa,#e9edf4)}
+body[data-theme="gray"]{--bg:#11151b;--panel:#1b222c;--panel2:#252f3b;--accent:#b3c0d1;--accent2:#69798e;--glow:rgba(145,165,190,.22);--ink:#10151c}
+body[data-theme="red"]{--bg:#12080c;--panel:#211018;--panel2:#301722;--accent:#ff4d70;--accent2:#b7153d;--glow:rgba(255,40,86,.3);--ink:#fff}
+body[data-theme="green"]{--bg:#06120f;--panel:#10211c;--panel2:#183229;--accent:#27e3a5;--accent2:#0a976b;--glow:rgba(25,210,145,.25);--ink:#03150f}
+button,a{-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.app{width:min(100%,860px);margin:0 auto;padding:12px 13px calc(22px + env(safe-area-inset-bottom))}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 1px 13px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-logo{width:53px;height:57px;object-fit:contain;filter:drop-shadow(0 3px 10px var(--glow));flex:none}
+.brand-copy{min-width:0}
+.brand-name{font-size:clamp(17px,4.7vw,22px);font-weight:1000;letter-spacing:1.1px;line-height:1.05;white-space:nowrap}
+.brand-sub{margin-top:4px;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.top-btn{height:40px;min-width:40px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 5px 14px var(--shadow),inset 0 1px 0 rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;font-size:10px;font-weight:950;letter-spacing:.5px;transition:transform .16s,box-shadow .16s,border-color .16s}
+.top-btn:active,.action-btn:active,.platform-btn:active{transform:translateY(1px) scale(.97);box-shadow:0 0 0 3px var(--glow),inset 0 1px 7px rgba(255,255,255,.16)}
+.theme-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--glow)}
+.burger{width:17px;height:14px;display:flex;flex-direction:column;justify-content:space-between}
+.burger i{height:2px;width:17px;background:var(--text);border-radius:5px;display:block}
+.pop-menu{position:absolute;z-index:30;right:0;top:calc(100% - 2px);width:200px;padding:9px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:0 15px 40px var(--shadow);display:none;animation:pop .18s ease-out}
+.pop-menu.open{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.menu-link{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;text-decoration:none;color:var(--text);font-size:12px;font-weight:950;letter-spacing:.7px}
+.menu-link:active{background:var(--panel2)}
+.menu-link svg{width:23px;height:23px;flex:none}
+.theme-menu{width:194px;right:48px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.theme-choice{display:flex;align-items:center;gap:7px;padding:9px 7px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:9px;font-weight:900;letter-spacing:.2px;text-align:left}
+.theme-choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 13px var(--glow)}
+.theme-choice span{height:12px;width:12px;border-radius:50%;display:block;box-shadow:0 0 8px rgba(255,255,255,.12);flex:none}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:2px 1px 10px}
+.heading-title{font-size:17px;font-weight:1000;letter-spacing:1.3px}
+.heading-tag{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:1px}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:11px;box-shadow:inset 0 1px 7px rgba(0,0,0,.12)}
+.platform-btn{height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:11px;font-weight:1000;letter-spacing:1px;transition:all .18s}
+.platform-btn[aria-pressed="true"]{color:var(--ink);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 5px 15px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:stretch}
+.preview-panel{min-width:0;padding:9px 8px 8px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(155deg,var(--panel2),var(--panel));box-shadow:0 10px 22px var(--shadow),inset 0 1px 0 rgba(255,255,255,.045);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 1px 8px}
+.panel-title{font-size:11px;font-weight:1000;letter-spacing:1px}
+.panel-count{font-size:9px;color:var(--muted);font-weight:900}
+.main-shot{position:relative;width:100%;aspect-ratio:1.18/1;max-height:158px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:11px;border:1px solid var(--line);background:radial-gradient(circle at 50% 43%,var(--glow),transparent 72%),rgba(0,0,0,.2)}
+body[data-theme="white"] .main-shot{background:radial-gradient(circle at 50% 43%,var(--glow),transparent 72%),#edf1f7}
+.main-shot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));transition:transform .25s,filter .25s}
+.main-shot img.change{transform:scale(.88);opacity:.45}
+.selection-name{display:flex;align-items:center;justify-content:center;height:25px;margin:5px 0 7px;font-size:12px;font-weight:1000;letter-spacing:1.4px;color:var(--accent)}
+.thumb-strip{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 5px;scrollbar-width:thin;scrollbar-color:var(--accent2) transparent}
+.thumb-strip::-webkit-scrollbar{height:3px}
+.thumb-strip::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:8px}
+.thumb-btn{position:relative;flex:0 0 57px;width:57px;height:58px;padding:3px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all .16s}
+.thumb-btn img{width:49px;height:40px;object-fit:contain;display:block;border-radius:5px}
+.thumb-btn span{font-size:9px;line-height:11px;font-weight:1000;color:var(--muted)}
+.thumb-btn[aria-pressed="true"]{border:1px solid var(--accent);background:linear-gradient(150deg,var(--glow),rgba(255,255,255,.035));box-shadow:0 0 0 1px var(--accent),0 0 13px var(--glow);transform:translateY(-1px)}
+.thumb-btn[aria-pressed="true"] span{color:var(--text)}
+.thumb-btn:disabled{opacity:.22;filter:grayscale(1)}
+.action-area{margin-top:12px}
+.action-btn{width:100%;min-height:48px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);font-size:13px;font-weight:1000;letter-spacing:1.1px;box-shadow:0 8px 21px var(--glow),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 5px rgba(0,0,0,.12);text-shadow:0 1px 0 rgba(255,255,255,.15);transition:transform .16s,filter .16s,box-shadow .16s;position:relative;overflow:hidden}
+.action-btn:before{content:"";position:absolute;top:-40%;left:-35%;height:180%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(23deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,65%{left:-38%}100%{left:125%}}
+.progress-wrap{margin-top:10px;padding:8px 9px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel);animation:pop .2s ease-out}
+.progress-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:9px;font-weight:950;letter-spacing:.8px;color:var(--muted)}
+.progress-track{height:5px;width:100%;border-radius:9px;overflow:hidden;background:var(--panel2);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.progress-fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--accent2),var(--accent),#fff);box-shadow:0 0 11px var(--glow);transition:width .12s linear}
+.progress-wrap[hidden]{display:none}
+.footer-mark{margin-top:13px;text-align:center;font-size:8px;font-weight:850;letter-spacing:2px;color:var(--muted);opacity:.52}
+@media(max-width:380px){.app{padding-left:9px;padding-right:9px}.columns{gap:6px}.preview-panel{padding:8px 6px}.thumb-btn{flex-basis:53px;width:53px}.thumb-btn img{width:45px}.brand-logo{width:48px;height:53px}.top-btn{padding:0 8px}}
+@media(min-width:650px){.app{padding-top:20px}.preview-panel{padding:13px}.main-shot{max-height:235px}.thumb-btn{flex-basis:70px;width:70px;height:68px}.thumb-btn img{width:60px;height:47px}.columns{gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* ===== INDOEX 10 VISUAL SKIN — M1887 layout and dimensions retained ===== */
+:root{
+  color-scheme:dark;
+  --bg:#060507;
+  --panel:rgba(16,13,20,.78);
+  --panel2:rgba(30,24,38,.76);
+  --text:#f4ecd8;
+  --muted:#b3a9b8;
+  --line:rgba(255,255,255,.12);
+  --accent:#cdb8f5;
+  --accent2:#9d83d2;
+  --glow:rgba(205,184,245,.30);
+  --ink:#0a0710;
+  --shadow:rgba(0,0,0,.48);
+  --van:#f3e6c2;
+}
+html{background:#060507}
+body{
+  color:var(--text);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+  background:
+    radial-gradient(850px 390px at 50% -140px,var(--glow),transparent 70%),
+    linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.18)),
+    linear-gradient(145deg,#060507,#0b0810 58%,#060507);
+}
+body[data-theme="purple"]{
+  --bg:#060507;--panel:rgba(16,13,20,.78);--panel2:rgba(30,24,38,.76);
+  --text:#f4ecd8;--muted:#b3a9b8;--line:rgba(255,255,255,.12);
+  --accent:#cdb8f5;--accent2:#9d83d2;--glow:rgba(205,184,245,.30);
+  --ink:#0a0710;--shadow:rgba(0,0,0,.48);--van:#f3e6c2;
+  background:
+    radial-gradient(850px 390px at 50% -140px,var(--glow),transparent 70%),
+    linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.18)),
+    linear-gradient(145deg,#060507,#0b0810 58%,#060507);
+}
+.app{isolation:isolate}
+.topbar{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 90%);
+}
+.brand-logo{filter:drop-shadow(0 0 10px var(--glow))}
+.brand-name{color:var(--van);text-shadow:0 0 14px var(--glow);letter-spacing:1.4px}
+.brand-sub{color:var(--muted);letter-spacing:1.8px}
+.top-btn{
+  border-color:var(--line);border-radius:13px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 58%),var(--panel2);
+  box-shadow:0 5px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.09);
+  color:var(--van);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+.pop-menu{
+  border-color:var(--line);border-radius:16px;
+  background:rgba(18,14,24,.88);color:var(--text);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 16px 42px rgba(0,0,0,.48),0 0 24px -12px var(--glow),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.menu-link{color:var(--van);border:1px solid transparent;border-radius:11px}
+.menu-link:active{background:var(--glow);border-color:var(--line)}
+.theme-choice{
+  border-color:var(--line);border-radius:10px;
+  background:linear-gradient(155deg,rgba(255,255,255,.07),transparent 58%),var(--panel2);
+  color:var(--text)
+}
+.theme-choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 12px var(--glow),inset 0 1px 0 rgba(255,255,255,.12)}
+.heading-title{color:var(--van);text-shadow:0 0 12px var(--glow);letter-spacing:1.6px}
+.heading-tag{color:var(--muted);letter-spacing:1.35px}
+.platforms{
+  border-color:var(--line);border-radius:15px;
+  background:rgba(16,13,20,.74);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 22px -14px var(--glow);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.platform-btn{color:var(--muted);border-radius:11px}
+.platform-btn[aria-pressed="true"]{
+  color:#0a0710;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 55%),linear-gradient(145deg,var(--accent),var(--accent2));
+  box-shadow:0 0 18px var(--glow),inset 0 1px 0 rgba(255,255,255,.48)
+}
+.preview-panel{
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(155deg,rgba(255,255,255,.055),transparent 48%),var(--panel);
+  box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 25px -17px var(--glow),inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.panel-title{color:var(--van);letter-spacing:1.35px}
+.panel-count{color:var(--muted);letter-spacing:.7px}
+.main-shot{
+  border-color:var(--line);border-radius:12px;
+  background:radial-gradient(circle at 50% 43%,var(--glow),transparent 72%),rgba(5,4,8,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 16px -9px var(--glow)
+}
+.main-shot img{filter:drop-shadow(0 7px 10px rgba(0,0,0,.46))}
+.selection-name{color:var(--van);text-shadow:0 0 10px var(--glow);letter-spacing:1.5px}
+.thumb-strip{scrollbar-color:var(--accent) rgba(255,255,255,.06)}
+.thumb-strip::-webkit-scrollbar-thumb{background:var(--accent);box-shadow:0 0 7px var(--glow)}
+.thumb-btn{
+  border-color:var(--line);border-radius:11px;
+  background:linear-gradient(155deg,rgba(255,255,255,.06),transparent 58%),rgba(0,0,0,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.thumb-btn span{color:var(--muted);letter-spacing:.35px}
+.thumb-btn[aria-pressed="true"]{
+  border-color:var(--accent);
+  background:linear-gradient(155deg,rgba(255,255,255,.12),transparent 54%),linear-gradient(145deg,var(--glow),var(--panel2));
+  box-shadow:0 0 14px var(--glow),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.thumb-btn[aria-pressed="true"] span{color:var(--van)}
+.action-btn{
+  min-height:48px;border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 55%),var(--accent);
+  color:#0a0710;letter-spacing:1.2px;
+  box-shadow:0 0 19px var(--glow),inset 0 1px 0 rgba(255,255,255,.56),inset 0 -2px 5px rgba(0,0,0,.12);
+  text-shadow:0 1px 0 rgba(255,255,255,.16)
+}
+.action-btn:active{box-shadow:0 0 28px var(--accent),inset 0 1px 8px rgba(0,0,0,.16)}
+.action-btn:disabled{opacity:.42;filter:saturate(.55)}
+.progress-wrap{
+  border-color:var(--line);border-radius:12px;background:var(--panel);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 0 18px -12px var(--glow),inset 0 1px 0 rgba(255,255,255,.06)
+}
+.progress-meta{color:var(--van)}
+.progress-track{border:1px solid var(--glow);background:rgba(255,255,255,.055)}
+.progress-fill{background:linear-gradient(90deg,var(--accent2),var(--accent),var(--van));box-shadow:0 0 11px var(--glow)}
+.footer-mark{color:var(--van);text-shadow:0 0 10px var(--glow);letter-spacing:2.4px}
+.top-btn:focus-visible,.platform-btn:focus-visible,.thumb-btn:focus-visible,.action-btn:focus-visible{outline:2px solid var(--van);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .top-btn:active,.platform-btn:active,.thumb-btn:active{transform:scale(.95)}
+  .preview-panel{transition:border-color .18s,box-shadow .18s}
+  .preview-panel:focus-within{border-color:rgba(205,184,245,.34)}
+}
+
+</style>
+</head>
+<body data-theme="purple">
+<div class="app">
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" id="brandLogo" alt="JG">
+    <div class="brand-copy"><div class="brand-name">JAYN GMG</div><div class="brand-sub">M1887 BUILDER</div></div>
+  </div>
+  <div class="top-actions">
+    <button class="top-btn" id="themeToggle" type="button"><span class="theme-dot"></span>WARNA</button>
+    <button class="top-btn" id="menuToggle" type="button" aria-label="INFO"><span class="burger"><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="pop-menu theme-menu" id="themeMenu">
+    <div class="theme-grid" id="themeChoices"></div>
+  </div>
+  <div class="pop-menu" id="infoMenu">
+    <a class="menu-link" href="https://www.youtube.com/@jayngmg02" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.5 6.3-3.5-6.3-3.5z"/></svg>
+      YOUTUBE
+    </a>
+    <a class="menu-link" href="https://whatsapp.com/channel/0029VbDeqcw4o7qMIU4J6L3h" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.96 9.96 0 1 0 12.04 2Z"/><path fill="#fff" d="M17.8 14.64c-.25-.13-1.48-.73-1.71-.82-.23-.08-.4-.12-.56.13-.17.25-.65.82-.8.99-.15.16-.3.18-.55.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.45.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.03 2.58c.13.17 1.76 2.69 4.27 3.77.6.26 1.07.41 1.44.52.6.19 1.14.16 1.57.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.11-.23-.17-.48-.3Z"/></svg>
+      WHATSAPP
+    </a>
+  </div>
+</header>
+
+<div class="heading"><div class="heading-title">M1887</div><div class="heading-tag">SKIN CONVERTER</div></div>
+<div class="platforms" role="group" aria-label="PLATFORM">
+  <button class="platform-btn" id="oriBtn" type="button" aria-pressed="true">FF ORI</button>
+  <button class="platform-btn" id="maxBtn" type="button" aria-pressed="false">FF MAX</button>
+</div>
+
+<main class="columns">
+  <section class="preview-panel" aria-label="TARGET">
+    <div class="panel-head"><div class="panel-title">TARGET</div><div class="panel-count">01 — 07</div></div>
+    <div class="main-shot"><img id="targetPreview" alt="TARGET"></div>
+    <div class="selection-name" id="targetName">7</div>
+    <div class="thumb-strip" id="targetList"></div>
+  </section>
+  <section class="preview-panel" aria-label="PENGGANTI">
+    <div class="panel-head"><div class="panel-title">PENGGANTI</div><div class="panel-count">01 — 07</div></div>
+    <div class="main-shot"><img id="replacePreview" alt="PENGGANTI"></div>
+    <div class="selection-name" id="replaceName">1</div>
+    <div class="thumb-strip" id="replaceList"></div>
+  </section>
+</main>
+
+<div class="action-area">
+  <button class="action-btn" id="downloadBtn" type="button">DOWNLOAD ZIP</button>
+  <div class="progress-wrap" id="progressWrap" hidden>
+    <div class="progress-meta"><span id="progressLabel">MENYIAPKAN FILE</span><span id="progressPct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+<div class="footer-mark">JAYN GMG</div>
+</div>
+
+
+<script>
+'use strict';
+
+// NAMA PREVIEW — BOLEH DIUBAH LANGSUNG DI BAGIAN INI.
+const PREVIEW_NAMES = {
+  m1887_boxer: 'LUMUT',
+  m1887_digitaluniverse03: '2JT',
+  m1887_dtac2020: 'PARROT',
+  m1887_gangsterrap: 'REAPPER',
+  m1887_winterfest2020: 'WINTER',
+  m1887_megapunch: 'OPM',
+  m1887_mambas: 'MAMBA'
+};
+
+async function loadJSON(path){
+  const response = await fetch(path, {cache:'no-cache'});
+  if(!response.ok) throw new Error('DATA TIDAK DITEMUKAN: '+path+' ('+response.status+')');
+  return response.json();
+}
+
+async function bootDeployApp(){
+  const [catalog, ffRecipes, maxRecipes, ffMap, maxMap] = await Promise.all([
+    loadJSON('catalog-m1887.json'),
+    loadJSON('recipes-android-ff.json'),
+    loadJSON('recipes-android-max.json'),
+    loadJSON('chunk-map-android-ff.json'),
+    loadJSON('chunk-map-android-max.json')
+  ]);
+  const APP = {
+    catalogVersion: catalog.version,
+    skins: catalog.skins.map(s=>({id:s.id})),
+    available: catalog.available,
+    previews: Object.fromEntries(catalog.skins.map(s=>[s.id,s.preview])),
+    platforms: {
+      'android-ff': {recipes:ffRecipes.recipes, chunkMap:ffMap.chunks, blobBytes:ffMap.blobBytes, chunkCount:ffMap.chunkCount, blobUrl:'chunks-android-ff.bin'},
+      'android-max': {recipes:maxRecipes.recipes, chunkMap:maxMap.chunks, blobBytes:maxMap.blobBytes, chunkCount:maxMap.chunkCount, blobUrl:'chunks-android-max.bin'}
+    }
+  };
+  const LOGO_DATA = "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%23f3e6c2'/><stop offset='1' stop-color='%23cdb8f5'/></linearGradient></defs><path d='M60 5 108 32v56l-48 27L12 88V32z' fill='%231e1826' stroke='url(%23g)' stroke-width='4'/><path d='M32 82V38h11l17 24 17-24h11v44H76V58L60 80 44 58v24z' fill='url(%23g)'/></svg>";
+
+const THEMES = [
+  {id:'sea',name:'BIRU LAUT',color:'#19bfe8'},
+  {id:'purple',name:'UNGU',color:'#9664f5'},
+  {id:'black',name:'HITAM',color:'#c5cedb'},
+  {id:'white',name:'PUTIH',color:'#f5f7fb'},
+  {id:'gray',name:'ABU ABU',color:'#909eaf'},
+  {id:'red',name:'MERAH CYBER',color:'#ff3159'},
+  {id:'green',name:'HIJAU',color:'#13d59b'}
+];
+const $ = id => document.getElementById(id);
+const state = {platform:'android-ff',target:'m1887_mambas',replacement:'m1887_boxer',busy:false,payload:null,payloadPlatform:null};
+
+$('brandLogo').src = LOGO_DATA;
+
+function applyTheme(id){
+  if(!THEMES.some(t=>t.id===id)) id='purple';
+  document.body.dataset.theme=id;
+  document.querySelector('meta[name="theme-color"]').content = ({sea:'#06121b',purple:'#0b0914',black:'#030405',white:'#eef1f6',gray:'#11151b',red:'#12080c',green:'#06120f'})[id];
+  document.querySelectorAll('.theme-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===id)));
+  try{localStorage.setItem('jayn-m1887-theme',id)}catch(_){ }
+}
+function buildThemeMenu(){
+  const host=$('themeChoices');
+  THEMES.forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset.theme=t.id;
+    b.innerHTML='<span style="background:'+t.color+'"></span>'+t.name;
+    b.addEventListener('click',()=>{applyTheme(t.id);$('themeMenu').classList.remove('open')});host.appendChild(b);
+  });
+  let saved='purple';try{saved=localStorage.getItem('jayn-m1887-theme')||'purple'}catch(_){ }
+  applyTheme(saved);
+}
+buildThemeMenu();
+$('themeToggle').addEventListener('click',()=>{$('themeMenu').classList.toggle('open');$('infoMenu').classList.remove('open')});
+$('menuToggle').addEventListener('click',()=>{$('infoMenu').classList.toggle('open');$('themeMenu').classList.remove('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('#themeMenu')&&!e.target.closest('#themeToggle'))$('themeMenu').classList.remove('open');if(!e.target.closest('#infoMenu')&&!e.target.closest('#menuToggle'))$('infoMenu').classList.remove('open')});
+
+const skins=APP.skins.map(s=>s.id);
+const skinIndex=Object.fromEntries(skins.map((id,i)=>[id,i]));
+const previewFor=id=>APP.previews[id]||'';
+const displayName=id=>PREVIEW_NAMES[id]||String((skinIndex[id]??0)+1);
+function availableTargets(id){return APP.available[id]||[]}
+
+function setPreview(imgId,labelId,id){
+  const img=$(imgId);img.classList.add('change');
+  const src=previewFor(id);
+  const reveal=()=>{img.src=src;img.classList.remove('change')};
+  if(img.src===src) img.classList.remove('change'); else setTimeout(reveal,90);
+  $(labelId).textContent=displayName(id);
+}
+function renderLists(){
+  const targetList=$('targetList'),replaceList=$('replaceList');
+  targetList.replaceChildren();replaceList.replaceChildren();
+  const allowed=availableTargets(state.target);
+  skins.forEach(id=>{
+    const t=document.createElement('button');t.type='button';t.className='thumb-btn';t.setAttribute('aria-pressed',String(id===state.target));t.setAttribute('aria-label','TARGET '+displayName(id));
+    const ti=document.createElement('img');ti.src=previewFor(id);ti.alt='';ti.loading='lazy';
+    const tl=document.createElement('span');tl.textContent=displayName(id);t.append(ti,tl);
+    t.disabled=state.busy;t.addEventListener('click',()=>{if(state.busy)return;state.target=id;if(id===state.replacement)state.replacement=availableTargets(id)[0];updateUI()});targetList.appendChild(t);
+
+    const r=document.createElement('button');r.type='button';r.className='thumb-btn';r.setAttribute('aria-pressed',String(id===state.replacement));r.setAttribute('aria-label','PENGGANTI '+displayName(id));
+    const ri=document.createElement('img');ri.src=previewFor(id);ri.alt='';ri.loading='lazy';
+    const rl=document.createElement('span');rl.textContent=displayName(id);r.append(ri,rl);
+    r.disabled=state.busy||!allowed.includes(id);r.addEventListener('click',()=>{if(state.busy||!allowed.includes(id))return;state.replacement=id;updateUI()});replaceList.appendChild(r);
+  });
+  setPreview('targetPreview','targetName',state.target);
+  setPreview('replacePreview','replaceName',state.replacement);
+}
+function updateUI(){
+  $('oriBtn').setAttribute('aria-pressed',String(state.platform==='android-ff'));
+  $('maxBtn').setAttribute('aria-pressed',String(state.platform==='android-max'));
+  renderLists();
+  $('downloadBtn').disabled=state.busy||!state.target||!state.replacement||state.target===state.replacement;
+}
+$('oriBtn').addEventListener('click',()=>switchPlatform('android-ff'));
+$('maxBtn').addEventListener('click',()=>switchPlatform('android-max'));
+function switchPlatform(platform){
+  if(state.busy||platform===state.platform)return;
+  state.platform=platform;
+  if(state.target===state.replacement||!availableTargets(state.target).includes(state.replacement))state.replacement=availableTargets(state.target)[0];
+  state.payload=null;state.payloadPlatform=null;
+  updateUI();
+}
+
+function setProgress(value,label){
+  const v=Math.max(0,Math.min(100,Math.round(value)));
+  $('progressWrap').hidden=false;$('progressFill').style.width=v+'%';$('progressPct').textContent=v+'%';
+  if(label)$('progressLabel').textContent=label;
+}
+function nextFrame(){return new Promise(resolve=>requestAnimationFrame(()=>resolve()))}
+async function decodeBase64(text,onProgress){
+  const clean=text.trim();
+  const pad=clean.endsWith('==')?2:clean.endsWith('=')?1:0;
+  const total=(clean.length/4)*3-pad;
+  const out=new Uint8Array(total);
+  const blockChars=1024*1024; // kelipatan empat
+  let write=0;
+  for(let i=0;i<clean.length;i+=blockChars){
+    const part=atob(clean.slice(i,Math.min(clean.length,i+blockChars)));
+    for(let j=0;j<part.length;j++)out[write++]=part.charCodeAt(j);
+    if(onProgress){onProgress(3+17*(Math.min(clean.length,i+blockChars)/clean.length));await nextFrame()}
+  }
+  return out;
+}
+async function loadPayload(platform){
+  if(state.payload&&state.payloadPlatform===platform)return state.payload;
+  state.payload=null;state.payloadPlatform=null;
+  const meta=APP.platforms[platform];
+  setProgress(4,'MEMUAT DATA '+(platform==='android-ff'?'FF ORI':'FF MAX'));
+  const response=await fetch(meta.blobUrl,{cache:'force-cache'});
+  if(!response.ok)throw new Error('BINARY DATA GAGAL DIMUAT ('+response.status+')');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length!==meta.blobBytes)throw new Error('UKURAN BINARY DATA TIDAK COCOK');
+  state.payload=bytes;state.payloadPlatform=platform;
+  return bytes;
+}
+
+// SHA-256 fallback agar tetap dapat berjalan dari file:// tanpa koneksi internet.
+const K256=new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+function rotr(x,n){return (x>>>n)|(x<<(32-n))}
+function sha256Fallback(input){
+  const len=input.length, paddedLen=((len+9+63)>>6)<<6, msg=new Uint8Array(paddedLen);msg.set(input);msg[len]=0x80;
+  const bitLen=len*8, dv=new DataView(msg.buffer);dv.setUint32(paddedLen-8,Math.floor(bitLen/0x100000000),false);dv.setUint32(paddedLen-4,bitLen>>>0,false);
+  const H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const w=new Uint32Array(64);
+  for(let off=0;off<paddedLen;off+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4,false);
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2],s0=rotr(x,7)^rotr(x,18)^(x>>>3),s1=rotr(y,17)^rotr(y,19)^(y>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K256[i]+w[i])>>>0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return Array.from(H,x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function sha256Hex(data){
+  if(window.crypto&&crypto.subtle){try{const d=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('')}catch(_){}}
+  return sha256Fallback(data);
+}
+function base64ToBytes(text){const raw=atob(text);const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
+function concatParts(parts,total){const out=new Uint8Array(total);let offset=0;for(const p of parts){out.set(p,offset);offset+=p.length}return out}
+function checkUnityFS(bundle){
+  if(bundle.length<32||String.fromCharCode(...bundle.subarray(0,7))!=='UnityFS')return false;
+  let pos=12;
+  for(let i=0;i<2;i++){while(pos<128&&bundle[pos]!==0)pos++;pos++}
+  if(pos+8>bundle.length||pos>=128)return false;
+  let size=0;for(let i=0;i<8;i++)size=size*256+bundle[pos+i];
+  return size===bundle.length;
+}
+const CRC_TABLE=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function crc32(bytes){
+  let c=0xffffffff;
+  for(const value of bytes)c=CRC_TABLE[(c^value)&255]^(c>>>8);
+  return (c^0xffffffff)>>>0;
+}
+function makeZip(path,data){
+  if(!/^com\.dts\.freefire(?:th|max)\/files\/contentcache\/Optional\/android\/gameassetbundles\//.test(path)||path.includes('..'))throw new Error('PATH ZIP TIDAK VALID');
+  const enc=new TextEncoder(),name=enc.encode(path),crc=crc32(data),local=new Uint8Array(30+name.length),central=new Uint8Array(46+name.length),end=new Uint8Array(22);
+  let v=new DataView(local.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint16(8,0,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);local.set(name,30);
+  v=new DataView(central.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,2048,true);v.setUint16(10,0,true);v.setUint32(16,crc,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,name.length,true);central.set(name,46);
+  v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,1,true);v.setUint16(10,1,true);v.setUint32(12,central.length,true);v.setUint32(16,local.length+data.length,true);
+  return new Blob([local,data,central,end],{type:'application/zip'});
+}
+async function generate(){
+  if(state.busy||!state.target||!state.replacement||state.target===state.replacement)return;
+  state.busy=true;updateUI();$('downloadBtn').textContent='MEMBUAT ZIP...';setProgress(1,'MEMUAT DATA');
+  try{
+    const platform=state.platform,from=state.target,to=state.replacement;
+    const platformMeta=APP.platforms[platform];
+    const recipe=platformMeta.recipes[from+'--'+to];
+    if(!recipe||recipe.schema!==1||!Array.isArray(recipe.parts))throw new Error('RESEP TIDAK DITEMUKAN');
+    setProgress(3,'MEMBACA DATA');
+    const payload=await loadPayload(platform);
+    const pieces=[];let total=0;
+    for(let i=0;i<recipe.parts.length;i++){
+      const part=recipe.parts[i];let bytes;
+      if(!Number.isSafeInteger(part.bytes)||part.bytes<0||part.bytes>128*1024*1024)throw new Error('UKURAN PART TIDAK VALID');
+      if(part.zero!==undefined){if(part.zero!==part.bytes)throw new Error('DATA ZERO TIDAK VALID');bytes=new Uint8Array(part.zero)}
+      else if(part.inline){bytes=base64ToBytes(part.inline);if(bytes.length!==part.bytes)throw new Error('DATA INLINE TIDAK LENGKAP')}
+      else{
+        const key=part.pack.split('/').pop()+'|'+part.offset+'|'+part.bytes;
+        const entry=platformMeta.chunkMap[key];if(!entry)throw new Error('POTONGAN DATA TIDAK DITEMUKAN');
+        bytes=payload.subarray(entry.o,entry.o+entry.l);
+        if(bytes.length!==part.bytes||entry.l!==part.bytes)throw new Error('UKURAN POTONGAN TIDAK COCOK');
+        if(await sha256Hex(bytes)!==part.sha256)throw new Error('VERIFIKASI POTONGAN GAGAL');
+      }
+      pieces.push(bytes);total+=bytes.length;
+      setProgress(20+((i+1)/recipe.parts.length)*62,'MEMERIKSA DATA');
+      if(i%2===1)await nextFrame();
+    }
+    if(total!==recipe.bytes)throw new Error('UKURAN BUNDLE TIDAK COCOK');
+    setProgress(85,'MERAKIT BUNDLE');await nextFrame();
+    const bundle=concatParts(pieces,total);
+    if(await sha256Hex(bundle)!==recipe.sha256)throw new Error('HASH BUNDLE TIDAK COCOK');
+    if(!checkUnityFS(bundle))throw new Error('STRUKTUR UNITYFS TIDAK VALID');
+    setProgress(94,'MENYUSUN ZIP');await nextFrame();
+    const packageFolder=platform==='android-ff'?'com.dts.freefireth':'com.dts.freefiremax';
+    const zipPath=packageFolder+'/'+recipe.archivePath;
+    const zip=makeZip(zipPath,bundle);
+    setProgress(100,'SELESAI');await nextFrame();
+    const zipName='JAYN GMG - '+displayName(from)+' to '+displayName(to)+'.zip';
+    const url=URL.createObjectURL(zip),a=document.createElement('a');a.href=url;a.download=zipName;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),45000);
+    await new Promise(r=>setTimeout(r,550));
+    $('progressWrap').hidden=true;
+  }catch(err){
+    console.error(err);$('progressLabel').textContent='GAGAL';$('progressPct').textContent='';setProgress(0,'GAGAL');
+    await new Promise(r=>setTimeout(r,1300));$('progressWrap').hidden=true;
+  }finally{
+    state.busy=false;$('downloadBtn').textContent='DOWNLOAD ZIP';updateUI();
+  }
+}
+$('downloadBtn').addEventListener('click',generate);
+updateUI();
+}
+
+bootDeployApp().catch(error=>{console.error(error);const wrap=document.getElementById('progressWrap');const label=document.getElementById('progressLabel');const pct=document.getElementById('progressPct');if(wrap)wrap.hidden=false;if(label)label.textContent='DATA GAGAL DIMUAT';if(pct)pct.textContent='';});
+
+</script>
+</body>
+</html>
